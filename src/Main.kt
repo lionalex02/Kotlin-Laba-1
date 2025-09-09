@@ -314,14 +314,14 @@ fun searchBook(books: MutableList<Book>, persons: MutableList<Person>) {
     start(books, persons)
 }
 
-fun addPerson(books: MutableList<Book>, persons: MutableList<Person>): Nothing? {
+fun addPerson(books: MutableList<Book>, persons: MutableList<Person>) {
     println("Введите имя читателя: ")
     val inputName = readln()
     val existPerson = persons.firstOrNull {it.name == inputName}
     if (existPerson != null) {
         println("Пользователь уже существует")
         start(books, persons)
-        return existPerson as Nothing
+
     }
     persons.add(Person(
         name = inputName,
@@ -330,7 +330,7 @@ fun addPerson(books: MutableList<Book>, persons: MutableList<Person>): Nothing? 
     ))
     println("Читатель добавлен")
     start(books, persons)
-    return persons as Nothing
+
 }
 
 
