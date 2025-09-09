@@ -11,7 +11,7 @@ import kotlin.collections.forEach
 fun main() {
     val books = mutableListOf<Book>()
     val persons = mutableListOf<Person>()
-    var i: Int = 0
+    var i = 0
     while (i<25) {
         books.add(Book(
             id = i,
@@ -98,7 +98,7 @@ fun unicBooks(books: MutableList<Book>, isAvailable: Boolean, persons: MutableLi
         start(books,persons)
 
     }
-    var result = mutableMapOf<Int, Pair<Pair<String, String>, Int>>() //ВААй короче тут mutableMapOf<порядковый номер списка(1),Pair<Pair<название, автор>, количество книг>
+    val result = mutableMapOf<Int, Pair<Pair<String, String>, Int>>() //ВААй короче тут mutableMapOf<порядковый номер списка(1),Pair<Pair<название, автор>, количество книг>
     var i = 1
     allUniqueBooks.forEach { (key, value) ->
         val (title, author) = key
@@ -347,7 +347,7 @@ fun addBook(books: MutableList<Book>, persons: MutableList<Person>) {
         println("Похоже вы что то пропустили, давайте с начала \n\n")
         addBook(books,  persons)
     }
-    var i: Int = 0
+    var i = 0
     while (i< count!!) {
         books.add(Book(
             id = i,
